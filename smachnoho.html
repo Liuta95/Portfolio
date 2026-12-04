@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Smachnoho! A Ukrainian kitchen game by Anastasiia Liuta</title>
+  <meta name="description" content="A fast little cooking game. Make borscht, varenyky and deruny before the guests lose patience." />
+  <meta name="theme-color" content="#0a0a0c" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="game/game.css" />
+  <link rel="modulepreload" href="game/vendor/three.js" />
+</head>
+<body data-mode="title">
+  <canvas id="stage" aria-label="3D view of a Ukrainian kitchen"></canvas>
+
+  <div class="hud" id="hud">
+    <ol class="orders" id="orders" aria-label="Orders"></ol>
+    <div class="readout">
+      <div><span id="clock">2:30</span><small>Time</small></div>
+      <div><span id="score">0</span><small>Hryvnias</small></div>
+    </div>
+  </div>
+  <p class="hint" id="hint" aria-live="polite"></p>
+  <div id="pops" aria-hidden="true"></div>
+
+  <div class="touch" id="touch">
+    <div class="stick" id="stick"><i></i></div>
+    <button type="button" id="touchAct">Use</button>
+  </div>
+
+  <nav class="corner">
+    <a href="index.html#work" class="pill corner__home">← Portfolio</a>
+    <button type="button" class="pill" id="mute" aria-pressed="false">Sound on</button>
+    <button type="button" class="pill" id="pause">Pause</button>
+  </nav>
+
+  <main>
+    <section class="panel" id="title">
+      <h1>Smachnoho!</h1>
+      <p>That’s “bon appétit” in Ukrainian. Cook borscht, varenyky and deruny before the guests lose patience.</p>
+      <div class="actions">
+        <button type="button" class="gold" data-play="1">Start cooking</button>
+        <button type="button" class="pill keys-only" data-play="2">Two players</button>
+      </div>
+      <dl class="keys keys-only">
+        <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Move, or use the arrows</dd></div>
+        <div><dt><kbd>Space</kbd></dt><dd>Take, put down, serve</dd></div>
+        <div><dt><kbd>Shift</kbd></dt><dd>Dash</dd></div>
+      </dl>
+      <p class="fine keys-only">With two players, the second cook uses the arrows, Enter and right Shift.</p>
+      <p class="fine touch-only">Drag on the left to move. Tap the button on the right to take, put down and serve.</p>
+    </section>
+
+    <section class="panel" id="paused" hidden>
+      <h2>Paused</h2>
+      <p>The borscht can wait.</p>
+      <div class="actions">
+        <button type="button" class="gold" id="resume">Keep cooking</button>
+        <button type="button" class="pill" data-quit>End this round</button>
+      </div>
+    </section>
+
+    <section class="panel" id="end" hidden>
+      <div class="stars" id="stars" role="img"></div>
+      <h2 id="verdict"></h2>
+      <dl class="stats">
+        <div><dt>Earned</dt><dd id="sScore"></dd></div>
+        <div><dt>Served</dt><dd id="sServed"></dd></div>
+        <div><dt>Missed</dt><dd id="sMissed"></dd></div>
+        <div><dt>Best</dt><dd id="sBest"></dd></div>
+      </dl>
+      <p id="nextStar"></p>
+      <div class="actions">
+        <button type="button" class="gold" id="again">Cook again</button>
+        <button type="button" class="pill" data-quit>Main menu</button>
+      </div>
+    </section>
+  </main>
+
+  <noscript><p class="noscript">This game needs JavaScript.</p></noscript>
+  <script type="module" src="game/main.js"></script>
+</body>
+</html>
