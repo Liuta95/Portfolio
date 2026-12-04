@@ -234,6 +234,16 @@ export class View {
     if (snap || !this.shot || calm.matches) this.shot = { ...this.goal };
   }
 
+  // What was clicked: a station, or a spot on the floor.
+  pick(px, py) {
+    const from = this.camera.position;
+    const ray = new T.Vector3(px / innerWidth * 2 - 1, 1 - py / innerHeight * 2, 0.5).unproject(this.camera).sub(from);
+    const at = (y) => { const k = (y - from.y) / ray.y; return { x: from.x + ray.x * k, z: from.z + ray.z * k }; };
+    const station = ({ x, z }) => this.game.grid[Math.round(z)]?.[Math.round(x)];
+    const floor = at(0);
+    return station(at(0.9)) || station(floor) || { ...floor, floor: true };
+  }
+
   project(x, y, z) {
     const v = new T.Vector3(x, y, z).project(this.camera);
     return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight];

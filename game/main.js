@@ -1,5 +1,5 @@
-import { Game, RECIPES, STARS } from './rules.js';
-import { Bot } from './bot.js';
+import { COLS, Game, RECIPES, ROWS, STARS } from './rules.js';
+import { Bot, steer } from './bot.js';
 import { View } from './view.js';
 import { Sound } from './sound.js';
 import { starCells } from './models.js';
@@ -11,7 +11,7 @@ const bot = new Bot(0.35);
 const isTouch = matchMedia('(pointer: coarse)').matches;
 body.classList.toggle('is-touch', isTouch);
 
-let view, game, mode = 'title', players = 1, hint = null, last = 0;
+let view, game, mode = 'title', players = 1, hint = null, last = 0, goal = null, clicking = false;
 
 // ---------- Input ----------
 const held = new Set(), pressed = new Set();
@@ -30,8 +30,33 @@ function readInputs() {
   }));
   if (stick.id !== null) Object.assign(inputs[0], { x: stick.x, z: stick.z });
   pressed.clear();
+  if (inputs[0].x || inputs[0].z || inputs[0].act) { goal = null; clicking = false; }
+  if (goal) Object.assign(inputs[0], followClick(game.chefs[0]));
   return inputs;
 }
+// Click or tap with a mouse or trackpad: walk there, then use whatever is there.
+function followClick(chef) {
+  const st = goal, stop = { x: 0, z: 0 };
+  if (st.floor ? Math.hypot(st.x - chef.x, st.z - chef.z) < 0.15 : chef.target === st) {
+    const chop = st.kind === 'board' && st.item && !st.item.prepped && !chef.hold;
+    const wait = st.state === 'cooking' && chef.hold?.kind === 'plate' && !chef.hold.dish;
+    if (!wait) goal = null;
+    return { ...stop, act: !st.floor && !chop && !wait };
+  }
+  const way = steer(game, chef, st);
+  if (!way) goal = null;
+  return way || stop;
+}
+$('stage').addEventListener('pointerdown', (e) => {
+  if (mode !== 'play' || e.pointerType === 'touch' || e.button !== 0) return;
+  goal = view.pick(e.clientX, e.clientY);
+  if (goal.floor) {
+    goal.x = Math.max(0.85, Math.min(COLS - 1.85, goal.x));
+    goal.z = Math.max(0.85, Math.min(ROWS - 0.85, goal.z));
+  }
+  clicking = true;
+});
+
 addEventListener('keydown', (e) => {
   if (e.code === 'Escape' && !e.repeat) { if (mode === 'play') setMode('paused'); else if (mode === 'paused') setMode('play'); return; }
   if (mode !== 'play' || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -49,7 +74,7 @@ const moveStick = (e) => {
   $('stick').firstElementChild.style.transform = `translate(${dx * k}px, ${dy * k}px)`;
 };
 $('stage').addEventListener('pointerdown', (e) => {
-  if (mode !== 'play' || !isTouch || stick.id !== null) return;
+  if (mode !== 'play' || e.pointerType !== 'touch' || stick.id !== null) return;
   $('stage').setPointerCapture(e.pointerId);
   Object.assign(stick, { id: e.pointerId, ox: e.clientX, oy: e.clientY, x: 0, z: 0 });
 });
@@ -84,6 +109,7 @@ function setMode(next) {
   $('paused').hidden = next !== 'paused';
   $('end').hidden = next !== 'end';
   held.clear(); pressed.clear();
+  goal = null;
   stick.id = null; stick.x = stick.z = 0;
   $('stick').firstElementChild.style.transform = '';
   sound.playing = next === 'play';
@@ -166,9 +192,10 @@ function drawHint() {
   const step = game.served ? null : game.nextStep(game.chefs[0]);
   hint = step?.st || null;
   const text = step ? step.text : '';
-  if ($('hint').dataset.text === text) return;
-  $('hint').dataset.text = text;
-  $('hint').innerHTML = text && !isTouch && !step.wait ? `<kbd>Space</kbd>${text}` : text;
+  const html = text && !isTouch && !step.wait ? `<kbd>${clicking ? 'Click' : 'Space'}</kbd>${text}` : text;
+  if ($('hint').dataset.html === html) return;
+  $('hint').dataset.html = html;
+  $('hint').innerHTML = html;
 }
 
 function pop(text, x, z, money) {
