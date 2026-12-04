@@ -2131,3 +2131,11 @@ ul { list-style: none; }
 .cs-mu-pair figcaption { margin-top: 12px; text-align: center; font-size: 14px; font-weight: 600; color: #14305f; }
 @media (max-width: 640px) { .cs-mu-pair { gap: 12px; padding: 16px; } }
 .cs-mu-track .cs-shot img { aspect-ratio: 390 / 844; object-fit: cover; object-position: top; }
+.cs-mu-title { display: flex; align-items: center; gap: 0.2em; }
+.cs-mu-title img { width: 0.8em; height: 0.8em; }
+.cs-mu__chip img { width: 3.2cqw; height: 3.2cqw; }
+.cs-mu-logo { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 56px; margin-top: 24px; padding: 48px 56px; border-radius: 16px; background: #fff; border: 1px solid var(--line, #e3e6ed); }
+.cs-mu-logo img { width: 280px; height: auto; }
+.cs-mu-logo h3 { font-size: 16px; font-weight: 600; color: var(--ink); }
+.cs-mu-logo p { margin-top: 8px; max-width: 52ch; }
+@media (max-width: 760px) { .cs-mu-logo { grid-template-columns: 1fr; gap: 24px; padding: 32px 24px; } .cs-mu-logo img { width: 200px; } }
