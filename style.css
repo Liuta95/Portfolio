@@ -2062,24 +2062,18 @@ ul { list-style: none; }
 @media (max-width: 1024px) { .cs-funnel { grid-template-columns: repeat(3, minmax(0, 1fr)); } .cs-funnel li:nth-child(4)::before { display: none; } }
 @media (max-width: 560px) { .cs-funnel { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cs-funnel li:nth-child(odd)::before { display: none; } .cs-funnel li:nth-child(4)::before { display: block; } }
 
-/* MyUA: hero made of three app screens, and a two-phone panel */
+/* MyUA: hero made of the website and an app screen, and a two-phone panel */
 .cs-mu { container-type: inline-size; position: relative; overflow: hidden; border: 0; border-radius: 16px; background: linear-gradient(180deg, #6ea8fb 0%, #a9cdfd 55%, #dcebff 100%); }
-.cs-mu .cs-mu__phone { position: absolute; width: 27cqw; height: auto; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 3.4cqw; border: 0.7cqw solid #0b0d12; box-shadow: 0 3cqw 5cqw -2cqw rgba(16, 42, 92, 0.5); }
-.cs-mu .cs-mu__phone--l { left: 9cqw; top: 13cqw; }
-.cs-mu .cs-mu__phone--r { right: 9cqw; top: 13cqw; }
-.cs-mu .cs-mu__phone--c { left: 35.5cqw; top: 5cqw; width: 29cqw; }
-.cs-mu__chip { position: absolute; display: inline-flex; align-items: center; gap: 1.2cqw; padding: 1.3cqw 2cqw 1.3cqw 1.3cqw; border-radius: 99px; background: #fff; color: #0b0d12; font: 600 1.9cqw/1 var(--font-sans); box-shadow: 0 1.6cqw 3cqw -1cqw rgba(16, 42, 92, 0.45); animation: mu-float 6s ease-in-out infinite; }
-.cs-mu__chip i { display: grid; place-items: center; width: 3.2cqw; height: 3.2cqw; border-radius: 50%; background: #0b0d12; color: #fff; font-style: normal; }
-.cs-mu__chip--a { left: 4cqw; top: 8cqw; }
-.cs-mu__chip--b { right: 4cqw; bottom: 6cqw; animation-delay: -3s; }
-@keyframes mu-float { 50% { transform: translateY(-1cqw); } }
-@media (prefers-reduced-motion: reduce) { .cs-mu__chip { animation: none; } }
+.cs-mu .cs-mu__desk { position: absolute; left: 4cqw; top: 5cqw; width: 74cqw; height: auto; aspect-ratio: 1440 / 1024; border-radius: 1.6cqw; box-shadow: 0 3cqw 6cqw -2cqw rgba(16, 42, 92, 0.45); }
+.cs-mu .cs-mu__phone { position: absolute; right: 4cqw; bottom: 4cqw; width: 23cqw; height: auto; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 3.2cqw; border: 0.7cqw solid #0b0d12; box-shadow: 0 3cqw 5cqw -2cqw rgba(16, 42, 92, 0.5); }
 .cs-mu-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 0; padding: 32px; border-radius: 16px; background: linear-gradient(180deg, #a9cdfd, #e6f0ff); }
 .cs-mu-pair img { display: block; width: 100%; height: auto; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 8px; }
 .cs-mu-pair figcaption { margin-top: 12px; text-align: center; font-size: 14px; font-weight: 600; color: #14305f; }
 @media (max-width: 640px) { .cs-mu-pair { gap: 12px; padding: 16px; } }
 .cs-mu-track .cs-shot img { aspect-ratio: 390 / 844; object-fit: cover; object-position: top; }
+.cs-mu-web .cs-shot img { aspect-ratio: 1440 / 1024; object-fit: cover; object-position: top; }
+.cs-mu-admin .cs-shot img { aspect-ratio: 1440 / 900; object-fit: cover; object-position: top; }
+.cs-mu-format { margin-bottom: 48px; }
 .cs-mu-title { display: flex; align-items: center; gap: 0.2em; }
 .cs-mu-title img { width: 0.8em; height: 0.8em; border-radius: 22%; }
-.cs-mu__chip img { width: 3.2cqw; height: 3.2cqw; }
 @media (max-width: 760px) { 
